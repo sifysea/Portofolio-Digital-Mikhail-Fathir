@@ -1,0 +1,6 @@
+﻿import { pgTable, text, jsonb, timestamp, serial, integer } from 'drizzle-orm/pg-core';
+export const profiles = pgTable('profiles', { id: integer('id').primaryKey().default(1), data: jsonb('data').notNull(), updatedAt: timestamp('updated_at').defaultNow().notNull() });
+export const certificates = pgTable('certificates', { id: serial('id').primaryKey(), title: text('title').notNull(), issuer: text('issuer').notNull(), year: text('year').notNull(), fileUrl: text('file_url').notNull(), category: text('category').notNull().default('Technology') });
+export const hiddenCertificates = pgTable('hidden_certificates', { fileUrl: text('file_url').primaryKey(), hiddenAt: timestamp('hidden_at').defaultNow().notNull() });
+export const featuredProjects = pgTable('featured_projects', { id: serial('id').primaryKey(), repo: text('repo').notNull().unique(), slug: text('slug').notNull().unique(), problem: jsonb('problem').notNull(), data: jsonb('data').notNull(), method: jsonb('method').notNull(), result: jsonb('result').notNull() });
+export const contactRateLimits = pgTable('contact_rate_limits', { addressHash: text('address_hash').primaryKey(), windowStart: timestamp('window_start').notNull(), count: integer('count').notNull().default(1) });

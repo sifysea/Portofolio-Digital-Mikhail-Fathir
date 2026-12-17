@@ -1,0 +1,6 @@
+﻿import '@zakisheriff/liquid-glass/styles.css';
+import './globals.css';
+import { Providers } from '@/components/providers';
+const siteUrl=process.env.NEXT_PUBLIC_SITE_URL||(process.env.VERCEL_PROJECT_PRODUCTION_URL?`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`:process.env.VERCEL_URL?`https://${process.env.VERCEL_URL}`:'http://localhost:3000');
+export const metadata = { metadataBase:new URL(siteUrl),title: {default:'Mikhail — Data Analyst & Web Developer',template:'%s | Mikhail'},description: 'Information Systems graduate building meaningful solutions with data and technology.',openGraph:{type:'website',locale:'id_ID',siteName:'Mikhail Portfolio',title:'Mikhail — Data Analyst & Web Developer',description:'Information Systems graduate building meaningful solutions with data and technology.',images:[{url:'/opengraph-image',width:1200,height:630,alt:'Mikhail portfolio'}]},twitter:{card:'summary_large_image',title:'Mikhail — Data Analyst & Web Developer',description:'Information Systems graduate building meaningful solutions with data and technology.',images:['/opengraph-image']}};
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="id" suppressHydrationWarning><body><Providers>{children}</Providers></body></html>; }
